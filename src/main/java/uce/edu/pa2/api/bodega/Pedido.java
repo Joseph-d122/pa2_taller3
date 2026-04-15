@@ -39,7 +39,7 @@ public class Pedido {
         public String getDestino() {
             return destino;
         }
-        public void setDestino(String correo) {
+        public void setDestino(String destino) {
             this.destino = destino;
         }
         
