@@ -2,10 +2,11 @@ package uce.edu.pa2.api.bodega;
 
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
+import io.quarkus.runtime.annotations.QuarkusMain; // Importar anotación
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
-//@QuarkusMain
+@QuarkusMain // Descomentado para que sea el punto de entrada
 @ApplicationScoped
 public class Main {
 
@@ -16,8 +17,7 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private PedidoService pedidoService;
-
+        PedidoService pedidoService;
 
         @Override
         public int run(String... args) {
@@ -27,7 +27,5 @@ public class Main {
             this.pedidoService.registrar(pedido);
             return 0;
         }
-
     }
-
 }

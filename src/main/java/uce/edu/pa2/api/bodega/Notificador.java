@@ -1,5 +1,5 @@
 package uce.edu.pa2.api.bodega;
 
-public class Notificador {
-
+public interface Notificador {
+     void enviar(String correo, String destino);  
 }

@@ -6,39 +6,22 @@ import jakarta.inject.Inject;
 @ApplicationScoped
 public class PedidoService {
 
-    //@Inject
-    // private NotificadorMail n1;
-    
-    //DI por Constructor
-    
-    //public PedidoService(NotificadorMail n1) {
-    //    this.n1 = n1;
+    private final NotificadorMail n1;
 
-    // }
-
-    //DI por Atributo
-
-    //@Inject
-    //private NotificadorMail n1;
-    
-    //DI por Metodo Setter
-
-    private NotificadorMail n1;
-
+    // Inyección por constructor (recomendada)
     @Inject
-    public void setN1(NotificadorMail n1) {
+    public PedidoService(NotificadorMail n1) {
         this.n1 = n1;
     }
 
     public void registrar(Pedido pedido) {
         System.out.println("Registrando pedido...");
-        System.out.println("cliente: "+ pedido.getCliente());
-        System.out.println("Total: "+ pedido.getTotal());
-        System.out.println("Guardando en la base de datos");
+        System.out.println("Cliente: " + pedido.getCliente());
+        System.out.println("Total: " + pedido.getTotal());
+        System.out.println("Guardando en la base de datos...");
 
-        //Sin inyeccion
-        //NotificadorMail n1 = new NotificadorMail();
-        n1 = new NotificadorMail(); //Con DI por el contenedor se encarga de crear la instancia y inyectarla
-        n1.enviar(pedido.getCorreo(), "Su ha creado un pedido para ser atendido");
+        // USAMOS la instancia inyectada por el contenedor, NO creamos una nueva
+        n1.enviar(pedido.getProducto(), "Se ha creado un pedido para ser atendido");
+
     }
 }
