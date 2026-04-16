@@ -48,4 +48,4 @@ public class Main {
         
     }
 }
-//el que se encarga de las dependencias es el contenedor
+//el que se encarga de las dependencias y el ciclo de vida de un Bean es el contenedor
