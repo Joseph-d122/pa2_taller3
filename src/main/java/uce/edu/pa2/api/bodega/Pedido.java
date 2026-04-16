@@ -8,15 +8,17 @@ public class Pedido {
         private String producto;
         private double total;
         private String destino;
+        private long telefono;
 
         public Pedido() {
         }
         
-        public Pedido(String cliente, String producto, double total, String destino) {
+        public Pedido(String cliente, String producto, double total, String destino, long telefono) {
             this.cliente = cliente;
             this.producto = producto;
             this.total = total;
             this.destino = destino;
+            this.telefono = telefono;
         }
         public String getCliente() {
             return cliente;
@@ -42,6 +44,11 @@ public class Pedido {
         public void setDestino(String destino) {
             this.destino = destino;
         }
-        
+        public long getTelefono() {
+            return telefono;
+        }
+        public void setTelefono(long telefono) {
+            this.telefono = telefono;
+        }
 
 }

@@ -1,17 +1,11 @@
 package uce.edu.pa2.api.bodega;
 
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.enterprise.inject.Default;
 
-@ApplicationScoped  //Le dice que esta clase sera manejada/gestionada por el contenedor. Haciendo inversion de control
-@Default
+@ApplicationScoped
 public class NotificadorMail implements Notificador {
+    @Override
     public void enviar(String correo, String mensaje) {
-        System.out.println("Enviando Mail a: " + correo);
-        System.out.println("Mensaje: " + mensaje);
+        System.out.println("[MAIL] Enviando a " + correo + ": " + mensaje);
     }
 }
-
-
-//Al dependency inyection: framework le delega la inyecta las instancias y creacion de objetos
-
