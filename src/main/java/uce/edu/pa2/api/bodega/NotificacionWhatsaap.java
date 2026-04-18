@@ -6,6 +6,6 @@ import jakarta.enterprise.context.ApplicationScoped;
 public class NotificacionWhatsaap implements Notificador {
     @Override
     public void enviar(String contacto, String mensaje) {
-        System.out.println("[WHATSAPP] Enviando a " + contacto + ": " + mensaje);
+        System.out.println("WhatsApp Enviando a " + contacto + ": " + mensaje);
     }
 }

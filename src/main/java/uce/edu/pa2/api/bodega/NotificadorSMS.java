@@ -6,6 +6,6 @@ import jakarta.enterprise.context.ApplicationScoped;
 public class NotificadorSMS implements Notificador {
     @Override
     public void enviar(String telefono, String mensaje) {
-        System.out.println("[SMS] Enviando a " + telefono + ": " + mensaje);
+        System.out.println("SMS Enviando a " + telefono + ": " + mensaje);
     }
 }
