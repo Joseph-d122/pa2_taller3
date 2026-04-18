@@ -35,11 +35,9 @@ public class Main {
         @Override
         public int run(String... args) {
         
-        // Pedido con destino -> Debería generar PDF
         Pedido p1 = new Pedido("Joseph", "PC", 500, "joseph@mail.com", 12345);
         pedidoService.registrar(p1, new PagoTarjetaCredito());
 
-        // Pedido sin destino (null) -> Debería generar Papel Físico
         Pedido p2 = new Pedido("Dany", "Mouse", 20, null, 54321);
         pedidoService.registrar(p2, new PagoEfectivo());
 
