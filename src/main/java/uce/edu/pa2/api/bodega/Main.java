@@ -16,33 +16,53 @@ public class Main {
  
     public static class App implements QuarkusApplication {
  
-        // Modelos de IoC
-        // 1. DI
         @Inject
-        private PedidoService1 pedidoService;
- 
-        //Cuando queremos definir el que y no el como, eso es interfaz
-        // 2. Service locator (lookup)
-        // private PedidoService pedidoService = CDI.current().select(PedidoService.class).get();
-        //private PedidoService1 pedidoService = CDI.current().select(PedidoService1.class).get();
- 
-        @Inject
-        private PagoTarjetaCredito pagoTc;
+        private AmbitoAplicacion ambitoAplicacion;
 
         @Inject
-        private PagoEfectivo pagoE;
+        private ClaseIntermedia claseIntermedia;
+
+        @Inject
+        private AmbitoRequest ambitoRequest;
+
+        @Inject
+        private AmbitoInyect ambitoInyect;
+
+        @Inject
+        private AmbitoSingleton anbitoSingleton;
 
         @Override
         public int run(String... args) {
-        
-        Pedido p1 = new Pedido("Joseph", "PC", 500, "joseph@mail.com", 12345);
-        pedidoService.registrar(p1, new PagoTarjetaCredito());
+            
+            System.out.println(this.ambitoAplicacion);
+           
+            System.out.println(this.ambitoAplicacion.incrementar());
+            System.out.println(this.ambitoAplicacion.incrementar());
+            System.out.println(this.ambitoAplicacion.incrementar());
 
-        Pedido p2 = new Pedido("Dany", "Mouse", 20, null, 54321);
-        pedidoService.registrar(p2, new PagoEfectivo());
+            this.claseIntermedia.imprimirObjetoValor();
 
-        return 0;
-        
+            /*System.out.println("+++++++AMBITO REQUEST+++++++++++++++");
+            System.out.println(this.ambitoRequest.incrementar());
+            System.out.println(this.ambitoRequest.incrementar());
+            System.out.println(this.ambitoRequest.incrementar());*/ 
+
+            System.err.println("+++++++AMBITO INYECT+++++++++++++++");
+            System.out.println(this.ambitoInyect.incrementar());
+            System.out.println(this.ambitoInyect.incrementar());
+            System.out.println(this.ambitoInyect.incrementar());
+
+            this.claseIntermedia.imprimirObjetoValorInject();
+
+            System.err.println("+++++++ANBITO SINGLETON+++++++++++++++");
+            System.out.println(this.anbitoSingleton);
+            System.out.println(this.anbitoSingleton.incrementar());
+            System.out.println(this.anbitoSingleton.incrementar());
+            System.out.println(this.anbitoSingleton.incrementar());
+
+            this.claseIntermedia.imprimirObjetoValorSingleton();
+
+            return 0;
         }
         
     }
