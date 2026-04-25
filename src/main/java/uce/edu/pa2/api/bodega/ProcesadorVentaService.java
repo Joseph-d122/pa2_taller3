@@ -9,6 +9,7 @@ public class ProcesadorVentaService {
     @Inject
     private EstadisticasVentasGlobales estadisticasVentasGlobales;
 
+    //Aqui como inyecto trakingVenta se crea un objeto
     @Inject
     private TrakingVenta trakingVenta;
 
