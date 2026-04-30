@@ -33,9 +33,9 @@ public class Main {
             // se va a medir el tiempo que tarda 
             //en procesar la venta, al finalizar la venta, se va 
             //a mostrar el tiempo total.
-            this.procesadorVentaServiceTiempo.reProcesar(venta1);
+           //this.procesadorVentaServiceTiempo.reProcesar(venta1);
 
-            this.inventarioService.registrar(venta1);
+            //this.inventarioService.registrar(venta1);
             return 0;
         }
         

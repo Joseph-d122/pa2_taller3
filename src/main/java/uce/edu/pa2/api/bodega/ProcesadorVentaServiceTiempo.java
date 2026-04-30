@@ -11,6 +11,10 @@ public class ProcesadorVentaServiceTiempo {
 
     @MedirTiempo //con esta anotacion indico que quiero medir el tiempo de este metodo
     //antes de iniciar el metodo, se ejecuta el metodo del interceptor, y despues de finalizar el metodo.
+    
+    @Log
+    //Si tengo dos interceptores debo ir a los interceptores y ver el orden de ejecucion, porque el orden de ejecucion no es el mismo que el orden de declaracion, 
+    //sino que depende del orden de las anotaciones en el metodo, es decir, si tengo @MedirTiempo y @Log, el interceptor de @MedirTiempo se va a ejecutar antes que el interceptor de @Log, porque @MedirTiempo esta antes que @Log en el metodo.
     public void procesar(Venta venta) {
         //Inicia la venta
         System.out.println("Procesando pedido");
@@ -27,6 +31,7 @@ public class ProcesadorVentaServiceTiempo {
         //resitrar estadisticas
         this.estadisticasVentasGlobales.registrarVenta(venta.getTotal());
         System.out.println("Final del pedido");
+        //this.reProcesar(venta);
     }
 
     @MedirTiempo
