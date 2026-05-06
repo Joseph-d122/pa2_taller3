@@ -23,10 +23,17 @@ public class Main {
         @Inject
         private ProcesadorCompraService procesadorCompraService;
 
+        @Inject
+        PedidoService1 pedidoService;
+
         @Override
+        @jakarta.enterprise.context.control.ActivateRequestContext //Error contexto del request de Quarkus
         public int run(String... args) {
-            Compra comp1= new Compra("Joseph Condor", Double.valueOf(100));
-            procesadorCompraService.procesar(comp1);
+            //Compra comp1= new Compra("Joseph Condor", Double.valueOf(100));
+            //procesadorCompraService.procesar(comp1);
+            
+            Compra miCompra = new Compra("Joseph Condor", 85.90);
+            pedidoService.generarFactura(Double.valueOf(miCompra.getSubtotal()));
             return 0;
         }
         

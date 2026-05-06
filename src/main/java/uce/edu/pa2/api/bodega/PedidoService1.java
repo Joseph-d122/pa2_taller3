@@ -1,27 +1,32 @@
 package uce.edu.pa2.api.bodega;
 
-import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 
-@ApplicationScoped
+@RequestScoped
 public class PedidoService1 {
 
     @Inject
-    NotificadorSelector notificadorSelector;
+    Instance<ImpuestoEstrategia> extensionesImpuestos;
 
-    @Inject
-    ComprobanteSelector comprobanteSelector;
+    public void generarFactura(double subtotal) {
+        double totalImpuestos = 0;
 
-    public void registrar(Pedido pedido, PagoEstrategia estrategiaPago) {
-        System.out.println("Registrando Pedido");
-        
-        estrategiaPago.realiza(pedido.getTotal());
-        Comprobante comprobante = comprobanteSelector.seleccionar(pedido);
-        comprobante.emitir(pedido);
+        //Iria iterando mientras pongo los format con el  $%10.2f\n para poder tener los dos decimales exactos
+        System.out.printf("Subtotal:           $%10.2f\n", subtotal); 
+        System.out.println("Impuestos:");
 
-        Notificador notificador = notificadorSelector.seleccionar(pedido.getTotal());
-        notificador.enviar(pedido.getCliente(), "Proceso completado.");
+        for (ImpuestoEstrategia impuesto : extensionesImpuestos) {
+            double valor = impuesto.calcular(subtotal);
+            totalImpuestos += valor;
+            
+            // Formateamos cada línea de impuesto para que imprima todos los impuestos
+            System.out.printf("- %-15s: $%10.2f\n", impuesto.getNombre(), valor);
+        }
 
-        System.out.println("Pedido finalizado con éxito.\n");
+        double totalFinal = subtotal + totalImpuestos;
+        System.out.println("==================================");
+        System.out.printf("TOTAL:              $%10.2f\n", totalFinal);
     }
 }
